@@ -1,0 +1,17 @@
+{
+  "name": "wxmp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal CLI to list, read and resolve WeChat Official Account articles",
+  "license": "MIT",
+  "repository": "github:highestop/wxmp",
+  "type": "module",
+  "bin": { "wxmp": "src/cli.js" },
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "dependencies": {
+    "@mixmark-io/domino": "^2.2.0",
+    "qrcode-terminal": "^0.12.0",
+    "turndown": "^7.2.5"
+  }
+}
