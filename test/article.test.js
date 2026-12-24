@@ -17,9 +17,21 @@ test("only WeChat article URLs are accepted", () => {
 test("resolve maps an article to its account", async (t) => {
   sandbox(t, html(body("<p>Text</p>")));
   assert.deepEqual(await resolve(URL_), {
-    account: { id: ACCOUNT_ID, name: "Example Account" },
+    account: {
+      id: ACCOUNT_ID,
+      name: "Example Account",
+      homeUrl: "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MTIzNDU2Nzg5MA==&scene=124#wechat_redirect",
+      qrCodeUrl: "https://open.weixin.qq.com/qr/code?username=gh_example123",
+    },
     article: { title: "Example & title", author: "Author", publishedAt: "2023-11-14T22:13:20.000Z", url: URL_ },
   });
+});
+
+test("resolve omits the QR code when the page has no usable account name", async (t) => {
+  sandbox(t, html(page("", { userName: "" })));
+  const { account } = await resolve(URL_);
+  assert.equal(account.id, ACCOUNT_ID);
+  assert.equal(account.qrCodeUrl, null);
 });
 
 test("read keeps images, code lines, tables and formulas", async (t) => {

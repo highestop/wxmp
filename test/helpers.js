@@ -5,12 +5,13 @@ import { join } from "node:path";
 export const BIZ = Buffer.from("1234567890").toString("base64");
 export const ACCOUNT_ID = "MP_WXS_1234567890";
 
-export const page = (body, { biz = BIZ, extra = "" } = {}) => `<html><head>
+export const page = (body, { biz = BIZ, userName = "gh_example123", extra = "" } = {}) => `<html><head>
 <meta property="og:title" content="Example &amp; title" />
 <meta property="og:url" content="https://mp.weixin.qq.com/s/example" />
 <meta property="og:article:author" content="Author" /></head><body>
 <a id="js_name"> Example Account </a>${body}
-<script>var biz = "" || "${biz}"; var ct = "1700000000"; ${extra}</script></body></html>`;
+<script>var biz = "" || "${biz}"; var ct = "1700000000"; var user_name = "${userName}";
+var other = { user_name: 'gh_unrelated' }; ${extra}</script></body></html>`;
 
 /** Isolate the saved login and answer every request from `handler(url, init)`. */
 export function sandbox(t, handler) {
