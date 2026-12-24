@@ -66,7 +66,7 @@ export function parsePage(html, url) {
 
   const biz = variable(html, "biz") ?? new URL(url).searchParams.get("__biz") ?? undefined;
   const accountId = accountIdFromBiz(biz);
-  // Pages also mention unrelated `gh_` IDs; only this variable names the publisher.
+  // Usually `gh_...`, but not always. Pages also mention unrelated IDs; only this variable names the publisher.
   const originalId = variable(html, "user_name");
   const title = meta("og:title") ?? text("activity-name");
   const seconds = Number(variable(html, "ct"));
@@ -78,7 +78,7 @@ export function parsePage(html, url) {
       id: accountId ?? null,
       name: text("js_name") ?? nickname ?? null,
       homeUrl: accountId ? homeUrl(biz) : null,
-      qrCodeUrl: /^gh_\w+$/.test(originalId ?? "") ? qrCodeUrl(originalId) : null,
+      qrCodeUrl: /^[\w-]+$/.test(originalId ?? "") ? qrCodeUrl(originalId) : null,
     },
     article: {
       title: title ?? null,

@@ -27,11 +27,19 @@ test("resolve maps an article to its account", async (t) => {
   });
 });
 
+test("resolve accepts original IDs that do not start with gh_", async (t) => {
+  sandbox(t, html(page("", { userName: "wxid_example123" })));
+  assert.equal((await resolve(URL_)).account.qrCodeUrl, "https://open.weixin.qq.com/qr/code?username=wxid_example123");
+});
+
 test("resolve omits the QR code when the page has no usable account name", async (t) => {
-  sandbox(t, html(page("", { userName: "" })));
-  const { account } = await resolve(URL_);
-  assert.equal(account.id, ACCOUNT_ID);
-  assert.equal(account.qrCodeUrl, null);
+  for (const userName of ["", "a&b=c"]) {
+    sandbox(t, html(page("", { userName })));
+    const { account } = await resolve(URL_);
+    assert.equal(account.id, ACCOUNT_ID);
+    assert.equal(account.qrCodeUrl, null);
+    t.mock.restoreAll();
+  }
 });
 
 test("read keeps images, code lines, tables and formulas", async (t) => {
