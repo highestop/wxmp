@@ -10,7 +10,8 @@ const HELP = `wxmp - list, read and resolve WeChat Official Account articles
 
   wxmp read <article-url>                  Print an article as Markdown
   wxmp resolve <article-url>               Show the account, its home page and QR code
-  wxmp list <account-id | article-url>     List an account's articles (needs login)
+  wxmp list <account-id | article-url>     List an account's articles (needs login;
+                                           currently blocked by WeRead, see README)
        --limit <1-100>   default 20
        --offset <n>      continue from a previous nextOffset
   wxmp login                               Log in to WeRead by QR code

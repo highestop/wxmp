@@ -8,14 +8,14 @@
 | --- | --- | --- |
 | `wxmp read <article-url>` | The article as clean Markdown | No |
 | `wxmp resolve <article-url>` | The account behind an article: name, ID, home page link and QR code | No |
-| `wxmp list <account-id \| article-url>` | The account's articles | Yes |
+| `wxmp list <account-id \| article-url>` | The account's articles (currently unavailable) | Yes |
 
 - Save or summarize an article with its images, code blocks, tables and formulas intact.
 - Start from any article and open its account in WeChat by link or QR code.
 - Give an agent structured output and clear exit codes.
 
-> [!NOTE]
-> `read` and `resolve` have been checked against live articles. `list` is experimental: in its only live test so far, WeRead asked for human verification, which the CLI cannot complete.
+> [!WARNING]
+> **`list` is currently unavailable.** `read` and `resolve` work. See [Why `list` is unavailable](#why-list-is-unavailable).
 
 ## Example
 
@@ -54,6 +54,16 @@ npm link
 To use `list`, run `wxmp login` and scan the QR code with WeChat.
 
 Add `--json` for structured output. Run `wxmp --help` for paging and exit codes. Agents can follow the bundled skill in [`skills/wxmp`](skills/wxmp/SKILL.md).
+
+## Why `list` is unavailable
+
+WeChat has no public API for an account's article list, so `list` uses the unofficial API of the WeRead e-ink client. In the only live test (December 2026), login succeeded but the first list request was rejected with error `-2041`: WeRead requires human verification.
+
+- **It is not an expired login.** The session was accepted. [Another project's users](https://github.com/teng-lin/weread-omni/issues/10) report that logging in again or changing the device ID does not help.
+- **The CLI cannot complete the verification.** It has to be done by a person in an official client, and `wxmp` does not bypass it. Whether doing so would unblock this CLI is untested.
+- **The exact trigger is unknown.** WeRead does not document it.
+
+The command stays in place in case access returns. When blocked, it stops with exit code 4 and does not retry. Until then, open the account in WeChat with the home page link or QR code from `wxmp resolve`.
 
 ## Before you log in
 

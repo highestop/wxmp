@@ -7,7 +7,7 @@ description: "List, read and resolve WeChat Official Account (微信公众号) a
 
 - `wxmp read <article-url>`: the article as Markdown. No login.
 - `wxmp resolve <article-url>`: the account behind an article: name, ID, `homeUrl` and `qrCodeUrl`. No login. `homeUrl` opens only inside WeChat, so do not fetch it; give the user `qrCodeUrl`, a public image, to scan. Both lead to the publishing account, not an individual author.
-- `wxmp list <account-id | article-url>`: the account's articles. Needs a login. Any article URL from the account works in place of its ID.
+- `wxmp list <account-id | article-url>`: the account's articles. **Currently unavailable**: WeRead answers with a human verification request (`-2041`) that the CLI cannot complete, even with a valid login. Do not run it or ask for a login unless the user explicitly wants to test it; offer `qrCodeUrl` from `resolve` instead. Needs a login. Any article URL from the account works in place of its ID.
 
 Add `--json` when parsing the result. Run `wxmp --help` for paging options and exit codes.
 
