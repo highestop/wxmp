@@ -47,19 +47,39 @@ export function accountIdFromBiz(biz) {
   return /^\d+$/.test(number) ? `MP_WXS_${number}` : undefined;
 }
 
+/** The account's profile page. WeChat only opens it inside its own app. */
+function homeUrl(biz) {
+  // Keep the base64 padding readable, as WeChat's own links do.
+  const id = encodeURIComponent(biz).replaceAll("%3D", "=");
+  return `https://${HOST}/mp/profile_ext?action=home&__biz=${id}&scene=124#wechat_redirect`;
+}
+
+/** WeChat's public image of the account's QR code. */
+function qrCodeUrl(originalId) {
+  return `https://open.weixin.qq.com/qr/code?username=${originalId}`;
+}
+
 export function parsePage(html, url) {
   const document = domino.createDocument(html);
   const text = (id) => document.getElementById(id)?.textContent.replace(/\s+/g, " ").trim() || undefined;
   const meta = (name) => document.querySelector(`meta[property="${name}"]`)?.getAttribute("content")?.trim() || undefined;
 
   const biz = variable(html, "biz") ?? new URL(url).searchParams.get("__biz") ?? undefined;
+  const accountId = accountIdFromBiz(biz);
+  // Pages also mention unrelated `gh_` IDs; only this variable names the publisher.
+  const originalId = variable(html, "user_name");
   const title = meta("og:title") ?? text("activity-name");
   const seconds = Number(variable(html, "ct"));
   const nickname = html.match(/var nickname = htmlDecode\("([^"\n]*)"\)/)?.[1];
   return {
     body: document.getElementById("js_content"),
     paid: /is_pay_subscribe\s*:\s*'1'/.test(html),
-    account: { id: accountIdFromBiz(biz) ?? null, name: text("js_name") ?? nickname ?? null },
+    account: {
+      id: accountId ?? null,
+      name: text("js_name") ?? nickname ?? null,
+      homeUrl: accountId ? homeUrl(biz) : null,
+      qrCodeUrl: /^gh_\w+$/.test(originalId ?? "") ? qrCodeUrl(originalId) : null,
+    },
     article: {
       title: title ?? null,
       author: meta("og:article:author") ?? null,

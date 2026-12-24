@@ -6,7 +6,7 @@ description: "List, read and resolve WeChat Official Account (微信公众号) a
 # wxmp
 
 - `wxmp read <article-url>`: the article as Markdown. No login.
-- `wxmp resolve <article-url>`: the account name and ID behind an article. No login.
+- `wxmp resolve <article-url>`: the account behind an article: name, ID, `homeUrl` and `qrCodeUrl`. No login. `homeUrl` opens only inside WeChat, so do not fetch it; give the user `qrCodeUrl`, a public image, to scan. Both lead to the publishing account, not an individual author.
 - `wxmp list <account-id | article-url>`: the account's articles. Needs a login. Any article URL from the account works in place of its ID.
 
 Add `--json` when parsing the result. Run `wxmp --help` for paging options and exit codes.

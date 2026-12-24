@@ -7,15 +7,15 @@
 | Command | Result | Login |
 | --- | --- | --- |
 | `wxmp read <article-url>` | The article as clean Markdown | No |
-| `wxmp resolve <article-url>` | The account name and ID behind an article | No |
+| `wxmp resolve <article-url>` | The account behind an article: name, ID, home page link and QR code | No |
 | `wxmp list <account-id \| article-url>` | The account's articles | Yes |
 
 - Save or summarize an article with its images, code blocks, tables and formulas intact.
-- Start from any article and see what else its account published.
+- Start from any article and open its account in WeChat by link or QR code.
 - Give an agent structured output and clear exit codes.
 
 > [!NOTE]
-> `read` and `resolve` have been checked against live articles. `list` is experimental: so far it has only been tested against simulated responses.
+> `read` and `resolve` have been checked against live articles. `list` is experimental: in its only live test so far, WeRead asked for human verification, which the CLI cannot complete.
 
 ## Example
 
@@ -33,8 +33,12 @@ $ wxmp read https://mp.weixin.qq.com/s/example
 The article body as Markdown...
 
 $ wxmp resolve https://mp.weixin.qq.com/s/example
-MP_WXS_1234567890	Example Account
+Account: Example Account (MP_WXS_1234567890)
+Home (opens in WeChat only): https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MTIzNDU2Nzg5MA==&scene=124#wechat_redirect
+QR code (scan with WeChat): https://open.weixin.qq.com/qr/code?username=gh_example123
 ```
+
+The home page link works only inside WeChat; browsers show a notice instead. The QR code link is a public image: open it anywhere and scan it with WeChat.
 
 ## Get started
 

@@ -9,7 +9,7 @@ import { list, login } from "./weread.js";
 const HELP = `wxmp - list, read and resolve WeChat Official Account articles
 
   wxmp read <article-url>                  Print an article as Markdown
-  wxmp resolve <article-url>               Show the account behind an article
+  wxmp resolve <article-url>               Show the account, its home page and QR code
   wxmp list <account-id | article-url>     List an account's articles (needs login)
        --limit <1-100>   default 20
        --offset <n>      continue from a previous nextOffset
@@ -49,7 +49,13 @@ const commands = {
   },
   async resolve(url) {
     const result = await resolve(url);
-    return [result, `${result.account.id}\t${result.account.name ?? ""}`];
+    const { id, name, homeUrl, qrCodeUrl } = result.account;
+    const lines = [
+      `Account: ${name ?? "unknown"} (${id})`,
+      `Home (opens in WeChat only): ${homeUrl}`,
+      `QR code (scan with WeChat): ${qrCodeUrl ?? "unavailable"}`,
+    ];
+    return [result, lines.join("\n")];
   },
   async list(target, options) {
     const limit = integer("limit", options.limit, 1, 100);
